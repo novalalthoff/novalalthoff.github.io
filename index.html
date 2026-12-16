@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noval Althoff — Software Engineer</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a software engineer and speech recognition researcher. Visitors scroll through featured projects with screenshots, publications, an experience timeline, skills and education. Dark theme with orange accents, like a developer portfolio or résumé site.">
 <meta name="description" content="Noval Althoff: software engineer for web, mobile and data systems, with published research in Indonesian speech recognition and NLP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,10 +15,11 @@
     --ink: #F3F1EC; --body: #BCC2CB; --muted: #8C939E; --accent: #F08A2C;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { margin: 0; background: var(--bg); color: var(--body); font: 17px/1.6 'Inter', Arial, sans-serif; }
   a { color: var(--ink); }
   h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--ink); margin: 0; }
+  p { margin: 0; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
 
@@ -31,47 +33,132 @@
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #1A1208; }
   .btn:hover { filter: brightness(1.08); }
+  .navlinks a.btn.primary { color: #1A1208; }
 
+  /* hero */
   .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding: 72px 0 56px; }
-  .hero h1 { font-size: 52px; line-height: 1.08; letter-spacing: -.01em; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero .lead { font-size: 19px; margin: 22px 0 30px; max-width: 560px; }
+  .hero h1 { font-size: 52px; line-height: 1.1; letter-spacing: -.01em; }
+    .hero .lead { font-size: 19px; margin: 22px 0 30px; max-width: 560px; }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .note { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
   .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 20px; background: var(--panel); }
 
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .stat { padding: 26px 24px 26px 0; }
   .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
   .stat b { display: block; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 34px; color: var(--accent); line-height: 1.1; }
-  .stat span { font-size: 14px; color: var(--body); }
+  .stat span { font-size: 14px; }
 
-  section.block { padding: 72px 0 8px; }
-  section.block h2 { font-size: 34px; margin-bottom: 28px; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
-  .card .meta { font-size: 13px; color: var(--muted); }
-  .card h3 { font-size: 22px; }
-  .card p { margin: 0; font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  section.block { padding: 88px 0 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+  .head h2 { font-size: 36px; }
+  .head p { color: var(--muted); font-size: 15px; max-width: 420px; }
+
+  /* shared bits */
+  .num { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #4A505C; transition: -webkit-text-stroke-color .3s; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .role { font-size: 14px; color: var(--accent); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags span { font-size: 12px; color: var(--body); background: var(--panel); border-radius: 999px; padding: 4px 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; transition: border-color .2s, color .2s; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .links .hint { font-size: 12px; color: var(--muted); align-self: center; }
 
+  /* featured projects */
+  .featured { display: grid; gap: 24px; }
+  .feature { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .feature:nth-child(even) .shot { order: 2; }
+  .feature .shot { background: var(--panel); display: flex; align-items: center; justify-content: center; min-height: 340px; }
+  .feature .shot { position: relative; }
+  .feature .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .feature .shot.contain { background: #F4F5F7; }
+  .feature .shot.contain img { object-fit: contain; object-position: center; padding: 20px; }
+  .feature .shot.navy { background: #1F2854; }
+  .feature .shot.navy img { object-fit: contain; object-position: center; }
+  .feature .body { padding: 34px 36px; display: flex; flex-direction: column; gap: 14px; }
+  .feature .num { font-size: 56px; }
+  .feature:hover .num, .card:hover .num { -webkit-text-stroke-color: var(--accent); }
+  .feature h3 { font-size: 30px; }
+  .feature p.desc { font-size: 15.5px; }
+  .mini { display: flex; flex-wrap: wrap; gap: 14px 28px; padding: 4px 0; }
+  .mini b { display: block; white-space: nowrap; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; color: var(--accent); line-height: 1.1; }
+  .mini span { font-size: 12.5px; color: var(--muted); }
 
-  footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 40px 0 56px; }
+  /* smaller project cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .card .thumb { aspect-ratio: 16 / 10; background: var(--panel); overflow: hidden; }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card .top { display: flex; align-items: baseline; gap: 12px; }
+  .card .num { font-size: 32px; }
+  .card h3 { font-size: 21px; }
+  .card p.desc { font-size: 14.5px; }
+  .card .foot { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 12px; }
+  .card.more { justify-content: center; border-style: dashed; background: transparent; }
+  .card.more .body { justify-content: center; }
+
+  /* research */
+  .papers { border-top: 1px solid var(--line); }
+  .paper { display: grid; grid-template-columns: 80px 1fr 170px; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .paper .year { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; color: var(--muted); }
+  .paper h3 { font-size: 20px; line-height: 1.3; margin-bottom: 6px; }
+  .paper .venue { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .paper .result b { display: block; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; color: var(--accent); line-height: 1.1; }
+  .paper .result span { font-size: 13px; color: var(--muted); }
+
+  /* experience */
+  .timeline { border-top: 1px solid var(--line); }
+  .job { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .job .when { font-size: 14px; color: var(--muted); padding-top: 4px; }
+  .job h3 { font-size: 20px; }
+  .job .org { font-size: 15px; color: var(--accent); margin: 2px 0 8px; }
+  .job p { font-size: 15px; }
+
+  /* skills */
+  .skills { border-top: 1px solid var(--line); }
+  .skill { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .skill h3 { font-size: 17px; }
+  .skill .tags span { font-size: 13.5px; padding: 6px 12px; }
+
+  /* education */
+  .edu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .edu article { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .edu h3 { font-size: 20px; }
+  .edu p { font-size: 15px; }
+  .edu b { color: var(--ink); font-weight: 600; }
+
+  footer { margin-top: 100px; border-top: 1px solid var(--line); padding: 40px 0 56px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
   footer h2 { font-size: 30px; margin-bottom: 10px; }
   .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
   .small { font-size: 13px; color: var(--muted); }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
-    .hero h1 { font-size: 38px; }
-    .portrait { max-width: 320px; order: -1; }
+  @media (max-width: 960px) {
+    .feature, .feature:nth-child(even) { grid-template-columns: 1fr; }
+    .feature:nth-child(even) .shot { order: 0; }
+    .feature .shot { min-height: 0; aspect-ratio: 16 / 9; }
+    .cards, .edu { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 20px; }
+    .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 28px; }
+    .hero h1 { font-size: 36px; }
+    .portrait { max-width: 300px; order: -1; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat b { font-size: 26px; white-space: nowrap; }
     .stat:nth-child(3) { padding-left: 0; border-left: none; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .cards { grid-template-columns: 1fr; }
+    section.block { padding-top: 64px; }
+    .head { display: block; }
+    .head h2 { font-size: 30px; }
+    .head p { margin-top: 8px; }
+    .feature .body { padding: 26px 22px; }
+    .feature h3 { font-size: 26px; }
+    .cards, .edu { grid-template-columns: 1fr; }
+    .paper { grid-template-columns: 1fr; gap: 6px; }
+    .job, .skill { grid-template-columns: 1fr; gap: 6px; }
     .navlinks a:not(.btn) { display: none; }
   }
 </style>
@@ -83,8 +170,9 @@
     <div class="navlinks">
       <a href="#work">Work</a>
       <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
-      <a class="btn primary" href="portfolio-engineering.pdf">Portfolio PDF</a>
+      <a class="btn primary" href="portfolio-engineering.pdf" target="_blank" rel="noopener">Portfolio PDF</a>
     </div>
   </div>
 </nav>
@@ -92,12 +180,12 @@
 <main class="wrap">
   <header class="hero">
     <div>
-      <p class="eyebrow">Software Engineer · Bandung, Indonesia</p>
-      <h1>I build web, mobile and data systems, and research <em>speech recognition and NLP</em> for Indonesian.</h1>
-      <p class="lead">Nearly 4 years of professional experience, currently on TraMMS, PT Kereta Api Indonesia’s nationwide track-maintenance platform. B.Sc. Informatics, GPA 3.98/4.00, Best Graduate.</p>
+      <p class="eyebrow">Noval Althoff · Bandung, Indonesia</p>
+      <h1>Software engineer. Researcher in Indonesian speech recognition and NLP.</h1>
+      <p class="lead">Nearly 4 years building web, mobile and data systems, currently TraMMS, PT Kereta Api Indonesia’s nationwide track-maintenance platform. B.Sc. Informatics, GPA 3.98/4.00, Best Graduate.</p>
       <div class="actions">
-        <a class="btn primary" href="portfolio-engineering.pdf">Engineering portfolio (PDF)</a>
-        <a class="btn" href="portfolio-research.pdf">Research portfolio (PDF)</a>
+        <a class="btn primary" href="portfolio-engineering.pdf" target="_blank" rel="noopener">Engineering portfolio (PDF)</a>
+        <a class="btn" href="portfolio-research.pdf" target="_blank" rel="noopener">Research portfolio (PDF)</a>
       </div>
       <p class="note">Same projects in both. The research version puts papers and models first, for M.Sc. applications.</p>
     </div>
@@ -111,31 +199,288 @@
     <div class="stat"><b>3.98</b><span>GPA, Best Graduate, UDINUS</span></div>
   </div>
 
+  <!-- WORK -->
   <section class="block" id="work">
-    <p class="eyebrow">Selected work</p>
-    <h2>What I’ve built</h2>
+    <div class="head">
+      <div><p class="eyebrow">Selected work</p><h2>What I’ve built</h2></div>
+      <p>Production systems for a national railway, an advocates’ association, clinics and IoT companies.</p>
+    </div>
+
+    <div class="featured">
+      <article class="feature">
+        <div class="shot contain"><img src="img/tramms.jpg" alt="TraMMS web app showing the railway network map" loading="lazy"></div>
+        <div class="body">
+          <span class="num">01</span>
+          <p class="meta">PT Kereta Api Indonesia · Apr 2025 – present</p>
+          <h3>TraMMS</h3>
+          <p class="role">Software Engineer · full-stack, web and microservices</p>
+          <p class="desc">The web and mobile platform that runs railway track inspection and maintenance at KAI. I joined two months after kick-off and shipped three nationwide releases in a three-engineer team: five microservices, web and mobile clients, plus the queries behind KAI’s Track Health Index.</p>
+          <div class="mini">
+            <div><b>4,000–6,000</b><span>users</span></div>
+            <div><b>13</b><span>regions</span></div>
+            <div><b>3</b><span>nationwide releases</span></div>
+          </div>
+          <div class="tags"><span>React.js</span><span>Laravel</span><span>Lumen</span><span>PostgreSQL</span><span>Python</span><span>Flutter</span></div>
+          <div class="links"><a href="https://bit.ly/videoSosialisasiTraMMS" target="_blank" rel="noopener">Video ↗</a></div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="shot navy"><img src="img/aai.jpg" alt="Three AAI Mobile screens: home, member card and events" loading="lazy"></div>
+        <div class="body">
+          <span class="num">02</span>
+          <p class="meta">Nuansa Chatur Anugerah · Jun 2026 – present</p>
+          <h3>AAI Mobile</h3>
+          <p class="role">Mobile Developer · built from scratch</p>
+          <p class="desc">Member app for Asosiasi Advokat Indonesia (Indonesian Advocates Association): a digital member card with QR code, annual dues, events, news, documents and notifications. I built the API integration with the CMS, from login and session persistence to profile photos and PDF receipts.</p>
+          <div class="tags"><span>Flutter</span><span>Dart</span><span>REST APIs</span></div>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.nuansahub.aai.member" target="_blank" rel="noopener">Google Play ↗</a><span class="hint">open testing, production release in review</span></div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="shot contain"><img src="img/research.jpg" alt="Diagram of the multi-task model: one shared encoder trained with CTC loss for transcription and cross-entropy loss for language classification" loading="lazy"></div>
+        <div class="body">
+          <span class="num">03</span>
+          <p class="meta">UDINUS · UTeM Malaysia · 2023–2025</p>
+          <h3>Indonesian speech recognition</h3>
+          <p class="role">Researcher · author of two papers</p>
+          <p class="desc">My bachelor’s thesis cleaned transcription labels in five steps before training, cutting word error rate from 33.45% to 14.00%. At UTeM, one XLS-R wav2vec 2.0 model learned transcription and language identification together for Indonesian, Javanese and Sundanese.</p>
+          <div class="mini">
+            <div><b>14.00%</b><span>WER, from 33.45%</span></div>
+            <div><b>100%</b><span>language ID, 450 test clips</span></div>
+          </div>
+          <div class="tags"><span>Python</span><span>PyTorch</span><span>XLS-R wav2vec 2.0</span><span>Weights &amp; Biases</span></div>
+          <div class="links"><a href="https://doi.org/10.33395/sinkron.v9i1.14257" target="_blank" rel="noopener">Paper ↗</a><a href="#research">All publications ↓</a></div>
+        </div>
+      </article>
+    </div>
+
     <div class="cards">
       <article class="card">
-        <p class="meta">PT Kereta Api Indonesia · 2025 – present</p>
-        <h3>TraMMS</h3>
-        <p>Nationwide platform for railway track inspection and maintenance: five microservices, web and mobile, plus the data behind KAI’s Track Health Index.</p>
-        <div class="tags"><span>Laravel</span><span>PostgreSQL</span><span>React.js</span><span>Python</span></div>
+        <div class="thumb"><img src="img/moajoetross.jpg" alt="MoajoeTross admin dashboard, member data blurred" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><span class="num">04</span><h3>MoajoeTross</h3></div>
+          <p class="meta">Revolutie Media Technology · 2024–2025 · Technical Lead</p>
+          <p class="desc">Search engine for vehicles with overdue credit payments, on web and mobile. Matches alert stakeholders in real time; admins manage about 9.6 million vehicle records.</p>
+          <div class="foot">
+            <div class="tags"><span>Laravel</span><span>MySQL</span><span>Elasticsearch</span><span>Node.js</span></div>
+            <div class="links"><a href="https://moajoetross.com" target="_blank" rel="noopener">Live site ↗</a></div>
+          </div>
+        </div>
       </article>
+
       <article class="card">
-        <p class="meta">Nuansa Chatur Anugerah · 2026</p>
-        <h3>AAI Mobile</h3>
-        <p>Member app for the Indonesian Advocates Association, built from scratch: digital member card, dues, events and documents.</p>
-        <div class="tags"><span>Flutter</span><span>Dart</span><span>REST APIs</span></div>
+        <div class="thumb"><img src="img/orbs-medica.jpg" alt="Orbs-Medica website" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><span class="num">05</span><h3>Orbs-Medica</h3></div>
+          <p class="meta">Revolutie Media Technology · 2024–2025 · Technical Lead</p>
+          <p class="desc">Electronic health record system for clinics: patient administration, scheduling, billing, inventory and analytics in one place. I also set up the team’s code-review SOP.</p>
+          <div class="foot">
+            <div class="tags"><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>MySQL</span></div>
+            <div class="links"><a href="https://orbs-medica.com" target="_blank" rel="noopener">Live site ↗</a></div>
+          </div>
+        </div>
       </article>
-      <article class="card" id="research">
-        <p class="meta">UDINUS · UTeM Malaysia · 2024–2025</p>
-        <h3>Speech recognition research</h3>
-        <p>Label preprocessing that cut word error rate from 33.45% to 14.00%, and a multi-task model for Indonesian, Javanese and Sundanese.</p>
-        <div class="tags"><span>PyTorch</span><span>wav2vec 2.0</span><span>NLP</span></div>
+
+      <article class="card">
+        <div class="thumb"><img src="img/diawan.jpg" alt="Diawan.io IoT platform website" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><span class="num">06</span><h3>Diawan.io · Autentik</h3></div>
+          <p class="meta">Estu Lentera Indo Teknologi · 2023–2024 · Full-stack developer</p>
+          <p class="desc">IoT platform for real-time monitoring, control and reporting. I built the web platform, then learned Flutter on the job to ship the Autentik mobile app for a partner company.</p>
+          <div class="foot">
+            <div class="tags"><span>Laravel</span><span>Flutter</span><span>Firebase</span><span>Node.js</span></div>
+            <div class="links"><a href="https://diawan.io" target="_blank" rel="noopener">Live site ↗</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="img/uci-heart.jpg" alt="Streamlit app for heart-disease prediction" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><span class="num">07</span><h3>Heart-disease classification</h3></div>
+          <p class="meta">Bengkel Koding · 2024 · Author</p>
+          <p class="desc">XGBoost classifier on the UCI Cleveland dataset, reaching 85% accuracy, served as a Streamlit app for single or batch predictions.</p>
+          <div class="foot">
+            <div class="tags"><span>Python</span><span>pandas</span><span>XGBoost</span><span>Streamlit</span></div>
+            <div class="links">
+              <a href="https://uci-heart-disease-classification.streamlit.app" target="_blank" rel="noopener">Live app ↗</a>
+              <a href="https://github.com/novalalthoff/uci-heart-disease-classification" target="_blank" rel="noopener">Code ↗</a>
+              <a href="https://archive.ics.uci.edu/dataset/45/heart+disease" target="_blank" rel="noopener">Dataset ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="img/covid.jpg" alt="COVID-19 Tableau dashboard" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><span class="num">08</span><h3>COVID-19 dashboard</h3></div>
+          <p class="meta">Data visualisation · 2024 · Author</p>
+          <p class="desc">Interactive Tableau dashboard: global totals, deaths by continent, and the share of each country’s population infected over time.</p>
+          <div class="foot">
+            <div class="tags"><span>Tableau</span><span>MySQL</span><span>Excel</span></div>
+            <div class="links">
+              <a href="https://public.tableau.com/app/profile/noval.althoff" target="_blank" rel="noopener">Live ↗</a>
+              <a href="https://github.com/novalalthoff/data-covid" target="_blank" rel="noopener">Code ↗</a>
+              <a href="https://ourworldindata.org/covid-deaths" target="_blank" rel="noopener">Dataset ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card more">
+        <div class="body">
+          <p class="eyebrow">More in the PDF</p>
+          <h3>SILAB lab systems, UDINUS web portal, DrugVault and more</h3>
+          <p class="desc">Screenshots and details for every project are in the portfolio.</p>
+          <div class="links"><a href="portfolio-engineering.pdf" target="_blank" rel="noopener">Engineering portfolio ↗</a></div>
+        </div>
       </article>
     </div>
   </section>
 
+  <!-- RESEARCH -->
+  <section class="block" id="research">
+    <div class="head">
+      <div><p class="eyebrow">Research</p><h2>Publications</h2></div>
+      <p>Speech recognition and NLP for Indonesian and its regional languages, from my time at UDINUS and UTeM Malaysia.</p>
+    </div>
+    <div class="papers">
+      <article class="paper">
+        <span class="year">2025</span>
+        <div>
+          <h3>Leveraging Label Preprocessing for Effective End-to-End Indonesian Automatic Speech Recognition</h3>
+          <p class="venue">Sinkron: Jurnal dan Penelitian Teknik Informatika, Vol. 9(1) · Author</p>
+          <div class="links"><a href="https://doi.org/10.33395/sinkron.v9i1.14257" target="_blank" rel="noopener">DOI ↗</a></div>
+        </div>
+        <div class="result"><b>14.00%</b><span>word error rate, from 33.45%</span></div>
+      </article>
+      <article class="paper">
+        <span class="year">2025</span>
+        <div>
+          <h3>Joint Learning of Automatic Speech Recognition and Language Classification Using a Multi-Task Approach for Indonesian Dialects</h3>
+          <p class="venue">Journal of Computing &amp; Biomedical Informatics (JCBI) · Author · under review</p>
+        </div>
+        <div class="result"><b>17.50%</b><span>word error rate, with 100% language classification</span></div>
+      </article>
+      <article class="paper">
+        <span class="year">2024</span>
+        <div>
+          <h3>IndoBERT-based Indonesian Cyberbullying Detection with Multi-stage Labeling</h3>
+          <p class="venue">IEEE iSemantic 2024 · Co-author</p>
+          <div class="links"><a href="https://doi.org/10.1109/iSemantic63362.2024.10762553" target="_blank" rel="noopener">DOI ↗</a></div>
+        </div>
+        <div class="result"><b>96.7%</b><span>accuracy, above LSTM and BiLSTM baselines</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="block" id="experience">
+    <div class="head">
+      <div><p class="eyebrow">Experience</p><h2>Where I’ve worked</h2></div>
+    </div>
+    <div class="timeline">
+      <article class="job">
+        <p class="when">Apr 2025 – present</p>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="org">PT Kereta Api Indonesia, via PT FAN Integrasi Teknologi · Bandung</p>
+          <p>Core engineer on TraMMS. Built the Track Performance History module and the data foundation for KAI’s Track Health Index.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Jun 2026 – present</p>
+        <div>
+          <h3>Mobile Developer, project-based</h3>
+          <p class="org">Nuansa Chatur Anugerah</p>
+          <p>Building AAI Mobile for the Indonesian Advocates Association in a three-engineer team.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Aug 2024 – Feb 2025</p>
+        <div>
+          <h3>Technical Lead</h3>
+          <p class="org">PT Revolutie Media Technology · Semarang</p>
+          <p>Led design and delivery of Orbs-Medica, MoajoeTross and the Revo POS point-of-sale systems.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Sep 2023 – Nov 2024</p>
+        <div>
+          <h3>AI Research Assistant</h3>
+          <p class="org">Bengkel Koding, Universitas Dian Nuswantoro</p>
+          <p>Taught machine-learning tutorials to junior students. Led the speech recognition project behind two of my papers.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Mar 2023 – Jul 2024</p>
+        <div>
+          <h3>Full-Stack Web and Mobile Developer</h3>
+          <p class="org">PT Estu Lentera Indo Teknologi · Semarang</p>
+          <p>Built the Diawan.io IoT platform, the Autentik app and SILAB lab information systems.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p class="when">Nov 2022 – Mar 2023</p>
+        <div>
+          <h3>Web Developer Intern</h3>
+          <p class="org">Universitas Dian Nuswantoro · Semarang</p>
+          <p>Built features for the university web portal.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="block" id="skills">
+    <div class="head">
+      <div><p class="eyebrow">Skills</p><h2>What I work with</h2></div>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>Backend</h3><div class="tags"><span>PHP</span><span>Laravel</span><span>Lumen</span><span>Node.js</span><span>FastAPI</span><span>REST APIs</span><span>Microservices</span><span>RabbitMQ</span></div></div>
+      <div class="skill"><h3>Data</h3><div class="tags"><span>PostgreSQL</span><span>MySQL / MariaDB</span><span>MongoDB</span><span>Elasticsearch</span><span>Firebase</span><span>Python pipelines</span><span>Tableau</span></div></div>
+      <div class="skill"><h3>Web and mobile</h3><div class="tags"><span>Flutter</span><span>Dart</span><span>React.js</span><span>Next.js</span><span>JavaScript</span><span>jQuery</span><span>Tailwind CSS</span></div></div>
+      <div class="skill"><h3>Machine learning</h3><div class="tags"><span>Python</span><span>PyTorch</span><span>wav2vec 2.0</span><span>IndoBERT</span><span>Weights &amp; Biases</span><span>Streamlit</span></div></div>
+      <div class="skill"><h3>DevOps and tools</h3><div class="tags"><span>Git</span><span>Jenkins</span><span>Nginx</span><span>Amazon S3</span></div></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="block" id="education">
+    <div class="head">
+      <div><p class="eyebrow">Education</p><h2>Study, certification and languages</h2></div>
+    </div>
+    <div class="edu">
+      <article>
+        <p class="meta">Sep 2021 – Feb 2025</p>
+        <h3>B.Sc. Informatics (S.Kom.)</h3>
+        <p class="role">Universitas Dian Nuswantoro, Semarang</p>
+        <p><b>GPA 3.98/4.00</b>, cum laude, Best Graduate. Thesis on label preprocessing for Indonesian speech recognition, grade A.</p>
+      </article>
+      <article>
+        <p class="meta">Oct 2024 – Feb 2025</p>
+        <h3>Mobility semester</h3>
+        <p class="role">Universiti Teknikal Malaysia Melaka</p>
+        <p>Research on multi-task speech recognition for Indonesian, Javanese and Sundanese, supervised by Dr. Ts. Halizah Basiron.</p>
+      </article>
+      <article>
+        <p class="meta">2024</p>
+        <h3>Associate Data Scientist</h3>
+        <p class="role">Certificate of competence</p>
+        <p>Issued by BNSP, Indonesia’s National Professional Certification Agency.</p>
+      </article>
+      <article>
+        <p class="meta">Languages</p>
+        <h3>Three languages</h3>
+        <p><b>Indonesian</b> · native</p>
+        <p><b>English</b> · professional working</p>
+        <p><b>German</b> · basic, A1–B2 courses completed, refreshing</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
@@ -146,8 +491,8 @@
     </div>
     <div class="contact-links">
       <a class="btn" href="mailto:novalalthoff@gmail.com">novalalthoff@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/novalalthoff">LinkedIn</a>
-      <a class="btn" href="https://github.com/novalalthoff">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/novalalthoff" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/novalalthoff" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>
